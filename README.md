@@ -20,8 +20,3 @@ O projeto segue a estrutura padrão do Spring Boot, separando as responsabilidad
 * `Controller`: Endpoints da API.
 * `Service`: Lógica de negócio e execução de comandos externos.
 * `DTO`: Objetos de transferência de dados para requisições/respostas.
-
-## 🚀 Como Executar
-1. Clone o repositório:
-   ```bash
-   git clone [https://github.com/PedroAlex65/savetube-backend.git](https://github.com/PedroAlex65/savetube-backend.git)
