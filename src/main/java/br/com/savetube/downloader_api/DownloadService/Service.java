@@ -49,7 +49,7 @@ public class Service {
                 System.out.println("[SERVICE LOG] " + linha);
             }
             int codigoSaida = processo.waitFor();
-            System.out.println("O processo terminou com o código: " + codigoSaida);
+            System.out.println("O processo finalizou com o código: " + codigoSaida);
 
         } catch (IOException e) {
             e.printStackTrace();
