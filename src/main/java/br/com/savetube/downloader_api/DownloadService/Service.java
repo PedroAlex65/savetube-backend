@@ -1,6 +1,7 @@
 package br.com.savetube.downloader_api.DownloadService;
 
 import br.com.savetube.downloader_api.dto.VideoInfoDTO;
+import org.springframework.scheduling.annotation.Async;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -8,6 +9,7 @@ import java.io.InputStreamReader;
 
 @org.springframework.stereotype.Service
 public class Service {
+    @Async
     public void url(String url, String formato) {
         try {
             String caminhoYtDlp = "C:/Users/pedro/Documents/yt-dlp/yt-dlp.exe";
@@ -28,8 +30,10 @@ public class Service {
                 // Configuração para Vídeo (1080p + Merge)
                 bd = new ProcessBuilder(
                         caminhoYtDlp,
-                        "-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]",
+                        "--js-runtimes", "node",
+                        "-f", "bv[height<=1080][vcodec^=avc1]+ba[ext=m4a]/b[height<=1080][vcodec^=avc1]",
                         "--merge-output-format", "mp4",
+                        "--no-part",
                         "--ffmpeg-location", caminhoFfmpeg,
                         url
                 );
@@ -71,12 +75,12 @@ public class Service {
             Process processo = bd.start();
             BufferedReader leitor = new BufferedReader(new InputStreamReader((processo.getInputStream())));
 
-            String titulo= leitor.readLine();
+            String titulo = leitor.readLine();
             String thumbnail = leitor.readLine();
 
             processo.waitFor();
-            if(titulo !=null && thumbnail !=null){
-                return new VideoInfoDTO(titulo,thumbnail);
+            if (titulo != null && thumbnail != null) {
+                return new VideoInfoDTO(titulo, thumbnail);
             }
 
         } catch (IOException | InterruptedException e) {

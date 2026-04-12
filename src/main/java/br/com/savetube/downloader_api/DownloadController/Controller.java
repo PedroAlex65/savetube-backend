@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/download")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "http://localhost:4200/")
 public class Controller {
     private final Service service;
 
@@ -26,10 +26,16 @@ public class Controller {
 
     @GetMapping("/info")
     public ResponseEntity<VideoInfoDTO> obterInfo(@RequestParam String url) {
+        System.out.println("O back-end recebeu com sucesso o link: " + url);
+
         VideoInfoDTO info = service.obterInformacoes(url);
         if (info != null) {
+
             return ResponseEntity.ok(info);
+
         }
+
         return ResponseEntity.notFound().build();
+
     }
 }
