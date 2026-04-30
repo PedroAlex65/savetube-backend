@@ -3,6 +3,7 @@ package br.com.savetube.downloader_api.DownloadController;
 import br.com.savetube.downloader_api.DownloadService.Service;
 import br.com.savetube.downloader_api.dto.DownloadModel;
 import br.com.savetube.downloader_api.dto.VideoInfoDTO;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,7 @@ public class Controller {
     }
 
     @PostMapping
-    public ResponseEntity<String> starDownload(@RequestBody DownloadModel downloadModel) {
+    public ResponseEntity<String> starDownload(@Valid @RequestBody DownloadModel downloadModel) {
         this.service.url(downloadModel.getVideoUrl(), downloadModel.getFormato());
         return ResponseEntity.ok("Download de " + downloadModel.getFormato() + " para: " + downloadModel.getVideoUrl());
     }

@@ -1,6 +1,7 @@
 package br.com.savetube.downloader_api.DownloadService;
 
 import br.com.savetube.downloader_api.dto.VideoInfoDTO;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 
 import java.io.BufferedReader;
@@ -9,13 +10,20 @@ import java.io.InputStreamReader;
 
 @org.springframework.stereotype.Service
 public class Service {
+    @Value("${app.ferramentas.ytdlp.caminho}")
+    private String caminhoYtDlp;
+
+    @Value("${app.ferramentas.ffmpeg.caminho}")
+    private String caminhoFfmpeg;
+
+    @Value("${app.ferramentas.diretorio.saida}")
+    private String diretorioSaida;
+
     @Async
     public void url(String url, String formato) {
         try {
-            String caminhoYtDlp = "C:/Users/pedro/Documents/yt-dlp/yt-dlp.exe";
-            String caminhoFfmpeg = "C:/Users/pedro/Documents/yt-dlp/ffmpeg.exe";
-            String comandoExtra = "";
             ProcessBuilder bd;
+
             if ("mp3".equalsIgnoreCase(formato)) {
                 // Configuração para Áudio
                 bd = new ProcessBuilder(
@@ -38,7 +46,7 @@ public class Service {
                         url
                 );
             }
-            String comandoFinal = caminhoYtDlp + comandoExtra + url;
+            String comandoFinal = caminhoYtDlp + " " + diretorioSaida + " " + url;
             System.out.println("[DEBUG] Executado" + comandoFinal);
 
 
