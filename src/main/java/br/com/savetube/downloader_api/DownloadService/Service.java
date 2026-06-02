@@ -50,7 +50,7 @@ public class Service {
             System.out.println("[DEBUG] Executado" + comandoFinal);
 
 
-            bd.directory(new java.io.File("C:/Users/pedro/Videos"));
+            bd.directory(new java.io.File(diretorioSaida));
             bd.redirectErrorStream(true);
 
             Process processo = bd.start();
